@@ -11,7 +11,10 @@ docker run --name ronniecv_dev_mariadb -e MYSQL_ROOT_PASSWORD=ronniecv$ -e MYSQL
 ```
 
 ## Migrations
-Finally, you can run the migrations using the command `Update-Database` in the Package Manager Console. Make sure the selected project is "Infrastructure".
+Finally, you can run the migrations using the Package Manager Console. Make sure the selected project is "Infrastructure".
+```
+Update-Database
+```
 
 ## Administrator
 This web application uses [ASP.NET Core Identity](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-8.0) to authenticate the user. Only one user exists, which is configured in the appsettings. To open the admin panel you can navigate to `/Admin` and enter the following credentials:
