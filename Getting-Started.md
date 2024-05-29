@@ -12,3 +12,28 @@ docker run --name ronniecv_dev_mariadb -e MYSQL_ROOT_PASSWORD=ronniecv$ -e MYSQL
 
 ## Migrations
 Finally, you can run the migrations using the command `Update-Database` in the Package Manager Console. Make sure the selected project is "Infrastructure".
+
+## Administrator
+This web application uses [ASP.NET Core Identity](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-8.0) to authenticate the user. Only one user exists, which is configured in the appsettings. To open the admin panel you can navigate to `/Admin` and enter the following credentials:
+```
+Username: admin
+Password: ronniecv$
+```
+
+To update the credentials, you can edit the appsettings.json file. If you wanna update the password, you have to hash it first. This code might help generating a hash for your password:
+```
+using System;
+using Microsoft.AspNetCore.Identity;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        var passwordHasher = new PasswordHasher<IdentityUser>();
+        var user = new IdentityUser { UserName = "admin" };
+        string hashedPassword = passwordHasher.HashPassword(user, "adminpassword");
+
+        Console.WriteLine($"Hashed Password: {hashedPassword}");
+    }
+}
+```
