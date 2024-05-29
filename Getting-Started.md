@@ -30,8 +30,8 @@ public class Program
     public static void Main(string[] args)
     {
         var passwordHasher = new PasswordHasher<IdentityUser>();
-        var user = new IdentityUser { UserName = "admin" };
-        string hashedPassword = passwordHasher.HashPassword(user, "adminpassword");
+        var user = new IdentityUser { UserName = "newUsername" };
+        string hashedPassword = passwordHasher.HashPassword(user, "newPassword");
 
         Console.WriteLine($"Hashed Password: {hashedPassword}");
     }
