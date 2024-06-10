@@ -23,7 +23,7 @@ Username: admin
 Password: ronniecv$
 ```
 
-To update the credentials, you can edit the appsettings.json file. If you wanna update the password, you have to hash it first. This code might help generating a hash for your password:
+To update the credentials, you can edit the appsettings.json file. If you want to update your password, you need to hash it first. This code might help generating a hash for your password:
 ```
 using System;
 using Microsoft.AspNetCore.Identity;
