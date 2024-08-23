@@ -1,5 +1,15 @@
+## Requirements
+To start developing you need the following tools and technologies:
+
+```
+- Visual Studio 2022
+- .NET 8 & C# 12
+- Docker Desktop
+```
+
 ## Repository
 To start developing locally, you can clone this repository using the following url:
+
 ```
 https://github.com/ronniehartmann/CV.git
 ```
@@ -7,7 +17,7 @@ https://github.com/ronniehartmann/CV.git
 ## Docker Container
 Afterwards you need to setup the database. Use this command to create a docker container with the mariadb database:
 ```
-docker run --name ronniecv_dev_mariadb -e MYSQL_ROOT_PASSWORD=ronniecv$ -e MYSQL_DATABASE=ronniecv -p 3306:3306 -d mariadb:10.5.23
+docker run --name netcv_mariadb -e MYSQL_ROOT_PASSWORD=netcv$ -e MYSQL_DATABASE=netcv -p 3306:3306 -d mariadb:10.5.23
 ```
 
 ## Migrations
@@ -20,10 +30,11 @@ Update-Database
 This web application uses [ASP.NET Core Identity](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-8.0) to authenticate the user. Only one user exists, which is configured in the appsettings. To open the admin panel you can navigate to `/Admin` and enter the following credentials:
 ```
 Username: admin
-Password: ronniecv$
+Password: netcv$
 ```
 
 To update the credentials, you can edit the appsettings.json file. If you want to update your password, you need to hash it first. This code might help generating a hash for your password:
+
 ```
 using System;
 using Microsoft.AspNetCore.Identity;
